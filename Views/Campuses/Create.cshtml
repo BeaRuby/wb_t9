@@ -1,0 +1,14 @@
+﻿@model UniversityStudentManagement.Models.UniversityCampus
+
+<h2>Add New Campus</h2>
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+    <div class="form-group">
+        @Html.LabelFor(model => model.Name)
+        @Html.EditorFor(model => model.Name)
+        @Html.ValidationMessageFor(model => model.Name)
+    </div>
+    <input type="submit" value="Create" class="btn btn-primary" />
+}
+<p>@Html.ActionLink("Back to List", "Index")</p>

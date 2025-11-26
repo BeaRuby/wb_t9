@@ -1,0 +1,49 @@
+﻿@model UniversityStudentManagement.ViewModels.StudentFilterViewModel
+
+@{
+    ViewBag.Title = "Complex Filter";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Complex Filter</h2>
+
+<!-- Complex Filter Form -->
+<form action="@Url.Action("Filter")" method="get" class="form-inline mb-3">
+    <input type="text" name="searchName" class="form-control mr-2"
+           placeholder="Search Name" value="@Model.SearchName">
+
+    <input type="text" name="searchAddress" class="form-control mr-2"
+           placeholder="Search Address" value="@Model.SearchAddress">
+
+    @Html.DropDownListFor(m => m.SelectedCampusId,
+        new SelectList(Model.CampusList, "Id", "Name", Model.SelectedCampusId),
+        "-- All Campuses --", new { @class = "form-control mr-2" })
+
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="@Url.Action("Filter")" class="btn btn-secondary ml-2">Reset</a>
+</form>
+
+<!-- Student Table -->
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Campus</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model.FilteredStudents)
+        {
+            <tr>
+                <td>@student.Name</td>
+                <td>@student.Address</td>
+                <td>@student.Campus.Name</td>
+                <td><a href="@Url.Action("Edit", new { id = student.Id })" class="btn btn-sm btn-warning">Edit</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Index")" class="btn btn-success">Back to Basic Filter</a>

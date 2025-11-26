@@ -1,0 +1,39 @@
+﻿@model UniversityStudentManagement.Models.Student
+
+@{
+    ViewBag.Title = "Edit Student";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Edit Student</h2>
+
+<!-- Edit Form -->
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Name, new { @class = "control-label" })
+        @Html.EditorFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Address, new { @class = "control-label" })
+        @Html.EditorFor(m => m.Address, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Address)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CampusId, new { @class = "control-label" })
+        @Html.DropDownListFor(m => m.CampusId, ViewBag.CampusList as SelectList,
+            "-- Select Campus --", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CampusId)
+    </div>
+
+    @Html.HiddenFor(m => m.Id) <!-- Hidden ID to identify student -->
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+}

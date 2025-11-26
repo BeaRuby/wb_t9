@@ -1,0 +1,19 @@
+﻿@model List<UniversityStudentManagement.Models.UniversityCampus>
+
+<h2>Campuses</h2>
+<p>@Html.ActionLink("Add New Campus", "Create")</p>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.Id })
+            </td>
+        </tr>
+    }
+</table>
